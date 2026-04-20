@@ -1,21 +1,25 @@
+import { useEffect, useState } from "react";
 import ExpenseForm from "./components/ExpenseForm";
-import { useState, useEffect, useRef } from "react";
-import { getExpenses, getCategories } from "./api/expenseApi";
 import ExpenseList from "./components/ExpenseList";
+import { getExpenses, getCategories } from "./api/expenseApi";
 
 function App() {
   const [expenses, setExpenses] = useState([]);
-  const didFetch = useRef(false);
   const [category, setCategory] = useState("");
-  const [categories, setCategories] = useState([]);
   const [sort, setSort] = useState("date_desc");
+  const [categories, setCategories] = useState([]);
 
+  // Reusable function (used by form)
   const fetchExpenses = async () => {
-    const res = await getExpenses({
-      category: category || undefined,
-      sort,
-    });
-    setExpenses(res.data);
+    try {
+      const res = await getExpenses({
+        category: category || undefined,
+        sort,
+      });
+      setExpenses(res.data);
+    } catch {
+      console.error("Failed to fetch expenses");
+    }
   };
 
   const fetchCategories = async () => {
@@ -27,19 +31,32 @@ function App() {
     }
   };
 
-  // initial load
   useEffect(() => {
-    if (didFetch.current) return;
-    didFetch.current = true;
+    const loadExpenses = async () => {
+      await fetchExpenses();
+    };
 
-    fetchExpenses();
-    fetchCategories();
+    loadExpenses();
   }, [category, sort]);
+
+  useEffect(() => {
+    const loadCategories = async () => {
+      await fetchCategories();
+    };
+
+    loadCategories();
+  }, []);
 
   return (
     <div className="container">
       <h1>Expense Tracker</h1>
-      <ExpenseForm onSuccess={fetchExpenses}/>
+
+      <ExpenseForm onSuccess={()=> {
+          fetchExpenses();
+          fetchCategories();
+        }
+      } />
+      <br/>
       <ExpenseList
         expenses={expenses}
         category={category}

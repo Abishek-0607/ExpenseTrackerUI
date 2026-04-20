@@ -1,6 +1,12 @@
+input {
+  height: 38px;
+}
+
 body {
   font-family: Arial, sans-serif;
   background: #f4f6f8;
+  margin: 0;
+  padding: 0;
 }
 
 .container {
@@ -9,23 +15,85 @@ body {
   padding: 20px;
 }
 
+/* Card */
 .card {
   background: #fff;
   padding: 16px;
   margin-bottom: 20px;
   border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-button {
+/* Inputs */
+input,
+select {
+  width: 100%;
+  margin: 8px 0;
   padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+input:focus,
+select:focus {
+  border-color: #000;
+}
+
+/* Button */
+button {
+  padding: 10px 14px;
   background: black;
   color: white;
   border: none;
   cursor: pointer;
+  border-radius: 6px;
+  margin-top: 10px;
 }
 
-input, select {
-  width: 100%;
-  margin: 8px 0;
-  padding: 8px;
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error text */
+.error {
+  color: #e53935;
+  font-size: 12px;
+  margin: 4px 0 8px 0;
+  background: #ffebee;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border-left: 3px solid #e53935;
+}
+
+.input-error {
+  border: 1px solid #e53935 !important;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.form-row input {
+  flex: 1;
+}
+
+.form-row button {
+  height: 40px;
+  white-space: nowrap;
 }

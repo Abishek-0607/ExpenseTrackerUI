@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: "https://expense-tracker-api-uni6.onrender.com",
 });
 
 export const createExpense = (data, requestId) => {
