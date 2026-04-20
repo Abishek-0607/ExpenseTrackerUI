@@ -13,6 +13,15 @@ export const createExpense = (data, requestId) => {
   });
 };
 
-export const getExpenses = (params) => {
-  return API.get("/expenses", { params });
+export const getExpenses = (params = {}) => {
+  return API.get("/expenses", {
+    params: {
+      ...(params.category && { category: params.category }),
+      ...(params.sort && { sort: params.sort }),
+    },
+  });
+};
+
+export const getCategories = () => {
+  return API.get("/categories");
 };
